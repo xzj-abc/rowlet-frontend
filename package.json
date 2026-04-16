@@ -1,0 +1,31 @@
+{
+  "name": "rowlet-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "autotest": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "npm run typecheck",
+    "test": "npm run smoke:test",
+    "serve:demo": "node scripts/demo-server.mjs",
+    "smoke:test": "node scripts/smoke-test.mjs",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "commander": "^13.1.0",
+    "yaml": "^2.8.1",
+    "zod": "^3.25.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.6.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3"
+  }
+}

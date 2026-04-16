@@ -1,0 +1,8 @@
+cases:
+  - id: smoke-home
+    title: home should load
+    steps:
+      - action: goto
+        url: /
+      - action: expectTextContains
+        value: Demo App

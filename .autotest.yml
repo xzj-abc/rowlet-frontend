@@ -1,0 +1,31 @@
+projectRoot: .
+startCommand: npm run serve:demo
+healthCheckUrl: http://127.0.0.1:5173/health
+testCommand: npm run smoke:test
+maxIterations: 3
+llm:
+  defaultProvider: mock
+  defaultModel: mock-mini
+  providers:
+    openai:
+      apiKeyEnv: OPENAI_API_KEY
+      baseURL: https://api.openai.com/v1
+  routing:
+    debug: mock:mock-mini
+    patch: mock:mock-mini
+    review: mock:mock-mini
+patch:
+  allowedPaths:
+    - src/**
+    - tests/**
+  blockedPaths:
+    - .env*
+    - package-lock.json
+validation:
+  runLint: true
+  runTypecheck: true
+report:
+  dir: .autotest/reports
+testCases:
+  format: yaml
+  path: .autotest/cases/smoke.yaml

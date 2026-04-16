@@ -1,0 +1,13 @@
+{
+  "runId": "run-2026-04-16T12-53-42-298Z",
+  "projectRoot": "/Users/xuzhijie/Desktop/workspace/rowlet-frontend",
+  "status": "aborted",
+  "maxIterations": 3,
+  "completedIterations": 0,
+  "startedAt": "2026-04-16T12:53:42.299Z",
+  "endedAt": "2026-04-16T12:54:42.674Z",
+  "tokenTotal": 0,
+  "notes": [
+    "Health check timeout: http://localhost:5173/health"
+  ]
+}

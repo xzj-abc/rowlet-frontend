@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-04-16",
+  "project": "rowlet-frontend",
+  "sourceDoc": "TECHNICAL_PLAN.md",
+  "status": "done",
+  "updatedAt": "2026-04-16T20:56:00+08:00",
+  "history": [
+    {
+      "timestamp": "2026-04-16T00:00:00+08:00",
+      "actor": "codex",
+      "summary": "初始化任务拆分与执行索引",
+      "changes": [
+        "创建 index.json",
+        "创建 9 个任务拆分文件"
+      ]
+    },
+    {
+      "timestamp": "2026-04-16T02:05:00+08:00",
+      "actor": "codex",
+      "summary": "完成 T01/T02：CLI 骨架与配置加载校验",
+      "changes": [
+        "新增 TS CLI 工程骨架与 init/run/doctor 命令",
+        "实现配置优先级合并（项目>全局>默认）",
+        "实现 yaml/json 用例文件读取与校验"
+      ]
+    },
+    {
+      "timestamp": "2026-04-16T02:20:00+08:00",
+      "actor": "codex",
+      "summary": "完成 T03：多 LLM Provider 抽象与路由骨架",
+      "changes": [
+        "新增 LlmProvider 统一接口与 OpenAI/Mock provider",
+        "新增 provider registry 与 phase route 解析",
+        "run/doctor 命令接入 provider 路由检查"
+      ]
+    },
+    {
+      "timestamp": "2026-04-16T02:35:00+08:00",
+      "actor": "codex",
+      "summary": "完成 T04：Playwright 执行链路骨架",
+      "changes": [
+        "新增 project-adapter（启动服务+健康检查）",
+        "新增 test-engine runner（执行测试命令+工件摘要）",
+        "run 命令接入服务启动、测试执行、停止清理"
+      ]
+    },
+    {
+      "timestamp": "2026-04-16T03:10:00+08:00",
+      "actor": "codex",
+      "summary": "完成 T05-T09：闭环编排、UI、并发恢复、存储与门禁",
+      "changes": [
+        "新增 orchestrator 主循环（maxIterations、错误指纹重复停止、AI 修复重试）",
+        "新增 run.lock 与 recovery checkpoint（崩溃清理和锁恢复）",
+        "新增门禁执行器（lint/typecheck/test allowlist + 危险模式拦截）",
+        "新增 SQLite run store（外键/唯一约束/索引）与 summary 报告落盘",
+        "新增 UI SSE 实时事件页并接入 token 事件"
+      ]
+    },
+    {
+      "timestamp": "2026-04-16T03:25:00+08:00",
+      "actor": "codex",
+      "summary": "完成构建与类型校验验证",
+      "changes": [
+        "安装依赖并补充 @types/better-sqlite3",
+        "通过 npm run typecheck",
+        "通过 npm run build 与 node dist/index.js doctor"
+      ]
+    },
+    {
+      "timestamp": "2026-04-16T20:56:00+08:00",
+      "actor": "codex",
+      "summary": "补充本地演示配置并完成 run --ui 端到端验证",
+      "changes": [
+        "新增 .autotest.yml 与 .autotest/cases/smoke.yaml",
+        "新增 demo server 与 smoke test 脚本，补齐 lint/test 脚本",
+        "执行 node dist/index.js run --ui 成功，生成 success 报告"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "初始化 CLI 工程骨架",
+      "file": "任务/01_初始化CLI骨架.md",
+      "status": "done",
+      "dependsOn": []
+    },
+    {
+      "id": "T02",
+      "title": "配置加载与优先级合并",
+      "file": "任务/02_配置加载与校验.md",
+      "status": "done",
+      "dependsOn": ["T01"]
+    },
+    {
+      "id": "T03",
+      "title": "多 Provider 抽象与路由",
+      "file": "任务/03_多LLMProvider抽象.md",
+      "status": "done",
+      "dependsOn": ["T02"]
+    },
+    {
+      "id": "T04",
+      "title": "Playwright 执行链路",
+      "file": "任务/04_Playwright执行链路.md",
+      "status": "done",
+      "dependsOn": ["T01", "T02"]
+    },
+    {
+      "id": "T05",
+      "title": "AI 修复闭环与重试",
+      "file": "任务/05_AI修复闭环.md",
+      "status": "done",
+      "dependsOn": ["T03", "T04"]
+    },
+    {
+      "id": "T06",
+      "title": "UI 实时状态与 Token 统计",
+      "file": "任务/06_UI与Token看板.md",
+      "status": "done",
+      "dependsOn": ["T05"]
+    },
+    {
+      "id": "T07",
+      "title": "并发互斥与崩溃恢复",
+      "file": "任务/07_并发锁与恢复.md",
+      "status": "done",
+      "dependsOn": ["T01", "T05"]
+    },
+    {
+      "id": "T08",
+      "title": "SQLite 模型与报告落盘",
+      "file": "任务/08_存储与报告.md",
+      "status": "done",
+      "dependsOn": ["T05", "T07"]
+    },
+    {
+      "id": "T09",
+      "title": "安全门禁与验收回归",
+      "file": "任务/09_门禁与验收.md",
+      "status": "done",
+      "dependsOn": ["T06", "T08"]
+    }
+  ]
+}
